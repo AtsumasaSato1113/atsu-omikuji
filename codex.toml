@@ -1,0 +1,7 @@
+# Merge into your user-level Codex config.toml.
+mcp_oauth_credentials_store = "keyring"
+
+[mcp_servers.atsu_omikuji]
+url = "https://connector.atsu1113.net/mcp"
+scopes = ["connector:check", "omikuji:draw"]
+enabled_tools = ["check_connection", "draw_omikuji"]

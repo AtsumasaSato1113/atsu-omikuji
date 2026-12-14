@@ -1,0 +1,28 @@
+{
+  "id": "atsu-omikuji",
+  "version": "0.1.0",
+  "name": "おみくじコネクター",
+  "install": "INSTALL.md",
+  "api": {
+    "base_url": "https://connector.atsu1113.net",
+    "openapi": "openapi.json",
+    "authentication": {
+      "type": "http",
+      "scheme": "bearer",
+      "header": "Authorization",
+      "secret_reference": "ATSU_CONNECTOR_API_KEY",
+      "signup_url": "https://connector.atsu1113.net/signup",
+      "input": "user_only"
+    },
+    "check_connection": {"method": "GET", "path": "/api/v1/me", "expected_status": "connected", "calls": 1},
+    "draw": {"method": "POST", "path": "/api/v1/tools/omikuji/draw", "result_field": "fortune", "calls": 1}
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "url": "https://connector.atsu1113.net/mcp",
+    "scopes": ["connector:check", "omikuji:draw"],
+    "check_tool": "check_connection",
+    "draw_tool": "draw_omikuji"
+  },
+  "helper": "omikuji_helper.py"
+}

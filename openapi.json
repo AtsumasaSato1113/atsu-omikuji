@@ -1,0 +1,47 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Atsu Omikuji Connector", "version": "0.1.0"},
+  "servers": [{"url": "https://connector.atsu1113.net"}],
+  "security": [{"apiKey": []}],
+  "paths": {
+    "/api/v1/me": {
+      "get": {
+        "operationId": "checkConnection",
+        "summary": "Check the registered connection once",
+        "responses": {
+          "200": {
+            "description": "The key is active",
+            "content": {"application/json": {"schema": {
+              "type": "object", "required": ["account_id", "status"],
+              "properties": {"account_id": {"type": "string", "format": "uuid"}, "status": {"const": "connected"}}
+            }}}
+          },
+          "401": {"description": "Invalid or revoked API key"},
+          "429": {"description": "Shared limit of 60 requests per key in 60 seconds"},
+          "503": {"description": "Service temporarily unavailable"}
+        }
+      }
+    },
+    "/api/v1/tools/omikuji/draw": {
+      "post": {
+        "operationId": "drawOmikuji",
+        "summary": "Draw one fortune selected at random by the server",
+        "responses": {
+          "200": {
+            "description": "One fortune",
+            "content": {"application/json": {"schema": {
+              "type": "object", "required": ["fortune"], "additionalProperties": false,
+              "properties": {"fortune": {"enum": ["大吉", "小吉", "吉", "末吉"]}}
+            }}}
+          },
+          "401": {"description": "Invalid or revoked API key"},
+          "429": {"description": "Shared limit of 60 requests per key in 60 seconds"},
+          "503": {"description": "Service temporarily unavailable"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"apiKey": {"type": "http", "scheme": "bearer"}}
+  }
+}
